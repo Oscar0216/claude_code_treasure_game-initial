@@ -6,6 +6,7 @@ import treasureChest from './assets/treasure_opened.png';
 import skeletonChest from './assets/treasure_opened_skeleton.png';
 import chestOpenSound from './audios/chest_open.mp3';
 import evilLaughSound from './audios/chest_open_with_evil_laugh.mp3';
+import keyIcon from './assets/key.png';
 
 interface Box {
   id: number;
@@ -78,20 +79,32 @@ export default function App() {
         </p>
       </div>
 
-      <div className="mb-8">
+      <div className="mb-8 flex items-center gap-6">
         <div className="text-2xl text-center p-4 bg-amber-200/80 backdrop-blur-sm rounded-lg shadow-lg border-2 border-amber-400">
           <span className="text-amber-900">Current Score: </span>
           <span className={`${score >= 0 ? 'text-green-600' : 'text-red-600'}`}>
             ${score}
           </span>
         </div>
+        {gameEnded && (
+          <div className={`text-2xl font-bold px-6 py-4 rounded-lg shadow-lg border-2 ${
+            score > 0
+              ? 'bg-green-100 text-green-700 border-green-400'
+              : score < 0
+              ? 'bg-red-100 text-red-700 border-red-400'
+              : 'bg-gray-100 text-gray-700 border-gray-400'
+          }`}>
+            {score > 0 ? 'Win' : score < 0 ? 'Loss' : 'Tie'}
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             {boxes.map((box) => (
               <motion.div
                 key={box.id}
-                className="flex flex-col items-center cursor-pointer"
+                className="flex flex-col items-center"
+                style={{ cursor: `url(${keyIcon}) 16 16, pointer` }}
                 whileHover={{ scale: box.isOpen ? 1 : 1.05 }}
                 whileTap={{ scale: box.isOpen ? 1 : 0.95 }}
                 onClick={() => openBox(box.id)}
